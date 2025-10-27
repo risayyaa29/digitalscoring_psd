@@ -1,0 +1,37 @@
+body {
+    background: #111;
+    color: white;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scoreboard {
+    display: flex;
+    gap: 80px;
+}
+
+.team {
+    width: 200px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.merah {
+    background: #d32f2f;
+}
+
+.biru {
+    background: #1976d2;
+}
+
+.score {
+    font-size: 5rem;
+    margin-top: 10px;
+    font-weight: bold;
+}

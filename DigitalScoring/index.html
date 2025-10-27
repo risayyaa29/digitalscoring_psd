@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Scoring - Proteus</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="scoreboard">
+        <div class="team merah">
+            <h2>Merah</h2>
+            <div id="score-merah" class="score">0</div>
+        </div>
+        <div class="team biru">
+            <h2>Biru</h2>
+            <div id="score-biru" class="score">0</div>
+        </div>
+    </div>
+
+    <script>
+        async function updateScore() {
+            try {
+                const res = await fetch('/api');
+                const data = await res.json();
+                document.getElementById('score-merah').textContent = data.merah;
+                document.getElementById('score-biru').textContent = data.biru;
+            } catch (e) {
+                console.error('Gagal ambil data:', e);
+            }
+        }
+
+        setInterval(updateScore, 2000);
+        updateScore();
+    </script>
+</body>
+
+</html>
